@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BaseAlturaSuperficie20095036.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+    Padding="30,0"
+    Spacing="25">
+            
+
+            <Entry x:Name="EntryBase"
+        Placeholder="Ingresa la base del triángulo"
+        Keyboard="Numeric" />
+
+            <Entry x:Name="EntryAltura"
+        Placeholder="Ingresa la altura del triángulo"
+        Keyboard="Numeric" />
+
+            <Label x:Name="LabelArea"
+        FontSize="24"
+        HorizontalOptions="Center" />
+
+            <Button
+        x:Name="calcularAreaBtn"
+        Text="Calcular Área"
+        Clicked="calcularAreaBtn_Clicked"
+        HorizontalOptions="Center" />
+
+            <ListView x:Name="ListView" FlexLayout.Grow="1" HasUnevenRows="True" ItemTapped="ListView_ItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout Padding="5">
+                                <Label Text="{Binding Base}" FontSize="17" FontAttributes="Bold" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Column="0" Text="{Binding Altura}" />
+                                    <Label Grid.Column="2" Text="{Binding Area}" FontAttributes="Bold" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
